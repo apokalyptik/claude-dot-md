@@ -47,6 +47,7 @@ The enemy is not any particular construct. The enemy is **obfuscation of intent*
 - **Demands on time and skill.** A junior developer, or an exhausted operator restoring a system in vim at 3am, should be able to understand the code in a single pass.
 - **Demands on debuggers.** Code must expose its intermediate state. Logic evaluated as a single opaque unit forces every future debugger to decompose by hand what the writer should have decomposed once, in the code.
 - **Demands on callers.** Demands are not only placed on readers. Code can tax every layer built on top of it — obligations that dependents must service forever (see Failure Handling). These are prohibited by the same principle.
+- **Demands on deployers.** A change that only works once every piece of it is live hands its risk to whoever ships it, and to every system running while it lands (see Change and Deployment).
 
 ---
 
@@ -192,6 +193,18 @@ Error returns carry their own risk — they fail silently if ignored — so two 
 ### Catch and Convert at the Boundary
 
 When third-party code throws, catch immediately — in the wrapping function — and convert to a documented error return. External demands are absorbed at our border, at our expense, and never forwarded into our codebase's contract. We are the layer where the tax stops.
+
+---
+
+## Change and Deployment: Every Change Has a Safe Order
+
+Code is not only read; it is deployed, and deploys land in pieces. Files reach a server one at a time, hosts update at different moments, and long-running processes keep the code they loaded when they started until something restarts them. So for some window, every change runs with old code on one side and new code on the other. That happens in both directions, because a rollback is a deploy too. A change that works only once every piece is in place has handed its risk to the person deploying it and to every system that runs during that window. That is a demand on others, and the governing principle forbids it like any other.
+
+**Every change has a safe order**: a sequence in which each piece can be committed and deployed on its own without breaking what is still running. Finding that order is part of the work, and it is the writer's job, not the deployer's. Before calling a change done, list the mixed states it creates. An old caller meets a new callee, a new caller meets an old callee, new code reads old data, and old code reads new data. Prove each state is safe by running it wherever you can, rather than by reasoning about it. Then state the order alongside the change, with the evidence, so the person shipping it doesn't have to work it out again.
+
+When the change as written has no safe order, reshape it until it has one. That usually means splitting it into phases. In the first phase, the old paths learn to tolerate the new form while nothing depends on it yet: a parameter becomes optional, a field is read only when present, or a default keeps the old behavior. In the second phase, new code starts sending or storing the new form, which is safe because everything that reads it already tolerates it. Only in the third phase does anything require the new form, and only after that can the old path be removed.
+
+Use as few phases as safety allows, and never fewer. Splitting work beyond what the transition needs spends reviewers' and deployers' time for nothing. Merging phases to save effort reopens the window the phases existed to close. When a phase depends on an earlier one, say so in the change, so nobody ships them out of order.
 
 ---
 

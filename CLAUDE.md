@@ -51,6 +51,11 @@ Validate everything, even the input you trust.
 Comments narrate why; the code itself is the what.
 Sequester what must be complex into the smallest possible room.
 
+Deploys land in pieces; old code meets new, in both directions.
+Every change has a safe order: each piece commits and deploys alone without breaking what still runs.
+Find the order before calling the work done; prove the mixed states, then state the order with the change.
+Fewest phases that are safe, never fewer: first tolerate the new, then use it, then require it.
+
 This document beats the neighborhood: copy conventions, never violations. Prevalence is not permission.
 Touch only what you author; unwind only what you land in; never fix what you weren't asked to.
 
