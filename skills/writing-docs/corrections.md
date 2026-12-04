@@ -55,3 +55,7 @@ what was wrong, and what they said. The rules in SKILL.md are built from these.
   earlier the same day still described the old set of arguments. Only the lines next to
   the change had been updated. The user said: "check the other comments and docs. having
   things out of date as soon as they are put into place is bad."
+- 2026-12-04: After a usage line was dropped from a code comment, the rewritten comment
+  explained what the function didn't depend on, which only made sense against the
+  dropped draft. The user said: "there's no need to explain something that was taken
+  out and never committed or deployed".

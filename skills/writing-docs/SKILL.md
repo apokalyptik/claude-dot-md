@@ -101,6 +101,13 @@ Documentation describes the system as it is today. Don't describe planned change
 and don't keep legacy material around "for history". When something changes, update
 the documents that describe it as part of the same piece of work.
 
+That includes your own drafts. When you revise something that was never released, the
+text describes only the final version. Don't explain how it differs from an earlier
+draft the reader never saw.
+
+- Write "Sends the report and logs it", not "Sends the report and logs it. It no longer
+  needs a file name", when the file name was only ever in a draft nobody else saw.
+
 Check claims against the code before writing them. If you can't verify something,
 either leave it out or tell the user plainly which claim is unverified and how they
 could check it.
